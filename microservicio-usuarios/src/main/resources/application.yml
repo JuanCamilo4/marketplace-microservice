@@ -2,7 +2,7 @@ spring:
   application:
     name: "microservicio-usuarios"
 server:
-  port: 8080 #${PORT:0}
+  port: ${PORT:0}
 eureka:
   instance:
     instance-id: ${spring.application.name}:${random.value}

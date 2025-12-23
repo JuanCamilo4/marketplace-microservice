@@ -22,6 +22,11 @@ public class ProfileInteractor implements IProfileInteractor {
 
     @Override
     public Profile createProfile(Profile profile) {
+        Profile profileDb = findProfile(profile.getDocument());
+        if (profileDb != null) {
+            advice.addAdvice(AdvicesArchitecture.PROFILE_REGISTERED.getCode());
+            return null;
+        }
         return adapter.saveProfile(profile);
     }
 

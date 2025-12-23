@@ -5,15 +5,21 @@ spring:
     gateway:
       routes:
         - id: microservicio-usuarios
-          uri: lb://microservicio-usuarios
+          uri: lb://MICROSERVICIO-USUARIOS
           predicates:
             - Path=/api/user/**
+          filters:
+            - StripPrefix=2
+        - id: microservicio-producto
+          uri: lb://MICROSERVICIO-PRODUCTO
+          predicates:
+            - Path=/api/product/**
           filters:
             - StripPrefix=2
       discovery:
         locator:
           enabled: true
-          lower-case-service-id: true
+          #lower-case-service-id: true
     loadbalancer:
       ribbon:
         enabled: false

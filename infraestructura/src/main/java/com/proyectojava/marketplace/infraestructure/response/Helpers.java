@@ -23,7 +23,7 @@ public class Helpers {
         ResponseRest<T> out = new ResponseRest<>();
         out.setStatus(StatusRest.SUCCESS.toString());
         out.setData(data);
-        out.setAdvice(new ArrayList<>());
+        out.setAdvice(null);
         return out;
     }
 
