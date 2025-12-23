@@ -1,4 +1,4 @@
-package com.proyectojava.marketplace.app.productos.infraestructure.database.repository;
+package com.proyectojava.marketplace.app.productos.infraestructure.database.repository.mongo;
 
 import com.proyectojava.marketplace.app.productos.infraestructure.database.entity.ProductEntity;
 import org.springframework.data.mongodb.repository.MongoRepository;

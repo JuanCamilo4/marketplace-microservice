@@ -29,6 +29,7 @@
 	<properties>
 		<java.version>21</java.version>
 		<spring-cloud.version>2024.0.1</spring-cloud.version>
+        <infraestructure-service.version>0.0.1-SNAPSHOT</infraestructure-service.version>
 	</properties>
 	<dependencies>
         <dependency>
@@ -36,8 +37,17 @@
             <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <groupId>org.springframework.boot</groupId>            
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>            
+			<artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
@@ -48,14 +58,9 @@
             <artifactId>spring-cloud-starter-openfeign</artifactId>
         </dependency>
         <dependency>
-            <groupId>jakarta.persistence</groupId>
-            <artifactId>jakarta.persistence-api</artifactId>
-            <version>3.2.0</version>
-        </dependency>
-        <dependency>
             <groupId>com.proyectojava.marketplace.infraestructure</groupId>
             <artifactId>infraestructure-service</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>${infraestructure-service.version}</version>
         </dependency>
 
 		<dependency>

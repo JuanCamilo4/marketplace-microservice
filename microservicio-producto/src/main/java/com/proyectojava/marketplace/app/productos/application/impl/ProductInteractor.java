@@ -4,7 +4,9 @@ import com.proyectojava.marketplace.app.productos.application.client.UserClient;
 import com.proyectojava.marketplace.app.productos.application.client.dto.RProfile;
 import com.proyectojava.marketplace.app.productos.application.helpers.ProductHelper;
 import com.proyectojava.marketplace.app.productos.application.IProductInteractor;
+import com.proyectojava.marketplace.app.productos.application.useCase.CategoryUseCase;
 import com.proyectojava.marketplace.app.productos.domain.IAdapterProduct;
+import com.proyectojava.marketplace.app.productos.domain.model.Category;
 import com.proyectojava.marketplace.app.productos.domain.model.Product;
 import com.proyectojava.marketplace.app.productos.domain.model.ProductProfile;
 import com.proyectojava.marketplace.app.productos.domain.model.Profile;
@@ -28,6 +30,9 @@ public class ProductInteractor implements IProductInteractor {
     @Autowired
     private UserClient userClient;
 
+    @Autowired
+    private CategoryUseCase useCaseCategory;
+
     ProductHelper helper = new ProductHelper();
 
     @Override
@@ -47,7 +52,13 @@ public class ProductInteractor implements IProductInteractor {
             return null;
         }
 
-        //TODO Añadir validación de categoria
+        boolean existCategory = useCaseCategory.validateExistCategory(Long.valueOf(product.getCategory()));
+        log.info("[createProduct] Validate if exist category with id {}: {}", product.getCategory(), existCategory);
+
+        if (!existCategory) {
+            advice.addAdvice(AdvicesArchitecture.CATEGORY_NOT_FOUND.getCode());
+            return null;
+        }
 
         return adapter.save(product);
     }

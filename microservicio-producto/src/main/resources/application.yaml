@@ -1,6 +1,13 @@
 spring:
   application:
     name: microservicio-producto
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
 server:
   port: ${PORT:0}
 eureka:
@@ -15,6 +22,11 @@ spring:
   data:
     mongodb:
       uri: ${URI_MONGO}
+  datasource:
+    url: ${POSTGRES_URL}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
 eureka:
   client:
     service-url:
@@ -28,6 +40,11 @@ spring:
   data:
     mongodb:
       uri: ${URI_MONGO}
+  datasource:
+    url: ${POSTGRES_URL}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
 eureka:
   client:
     service-url:
