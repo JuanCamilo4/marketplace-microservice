@@ -1,5 +1,6 @@
 package com.proyectojava.marketplace.app.productos.infraestructure.database.repository.postgresql;
 
+import com.mongodb.lang.NonNullApi;
 import com.proyectojava.marketplace.app.productos.infraestructure.database.entity.CategoryEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -19,6 +20,7 @@ public interface CategoryRepository extends JpaRepository<CategoryEntity, Long> 
     List<CategoryEntity> findByParentId(Long parentId);
 
     // Buscar categoría por título
+    @Query("SELECT c FROM CategoryEntity c WHERE c.title = :title")
     Optional<CategoryEntity> findByTitle(String title);
 
     // Buscar categoría con su padre cargado (evita lazy loading)
@@ -28,6 +30,10 @@ public interface CategoryRepository extends JpaRepository<CategoryEntity, Long> 
     // Buscar categoría con todas sus subcategorías cargadas
     @Query("SELECT c FROM CategoryEntity c LEFT JOIN FETCH c.subCategories WHERE c.id = :id")
     Optional<CategoryEntity> findByIdWithSubCategories(@Param("id") Long id);
+
+    // Buscar categoría con todas sus subcategorías cargadas
+    @Query("SELECT c FROM CategoryEntity c LEFT JOIN FETCH c.title WHERE c.title = :title")
+    Optional<CategoryEntity> findByNameWithSubCategories(@Param("title") String title);
 
     // Buscar todas las categorías principales con sus subcategorías
     @Query("SELECT DISTINCT c FROM CategoryEntity c LEFT JOIN FETCH c.subCategories WHERE c.parent IS NULL")

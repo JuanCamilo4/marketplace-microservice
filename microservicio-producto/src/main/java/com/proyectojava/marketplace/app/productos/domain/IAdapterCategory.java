@@ -6,4 +6,14 @@ public interface IAdapterCategory {
 
     Category findById(Long id);
 
+    Category findByIdWithSuBCategories(Long id);
+
+    Category findByTitle(String title);
+
+    Category save(Category category, Category parent);
+
+    boolean validateByTitle(String title);
+
+    Category findByNameWithSubCategories(String name);
+
 }

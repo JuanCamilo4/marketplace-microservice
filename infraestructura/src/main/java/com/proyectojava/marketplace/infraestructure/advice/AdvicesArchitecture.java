@@ -16,7 +16,8 @@ public enum AdvicesArchitecture {
     PRODUCT_EDIT_ERROR("008", "No se puedo modificar el producto"),
     CATEGORY_NOT_FOUND("009", "La categoría no existe"),
     CATEGORY_REGISTERED("010", "Ya existe una categoría con este nombre"),
-    CATEGORY_EDIT_ERROR("011", "No se puedo modificar la categoría");
+    CATEGORY_EDIT_ERROR("011", "No se puedo modificar la categoría"),
+    CATEGORY_PARENT_NOT_FOUND("012", "La categoría padre no existe");
 
     private final String code;
     private final String message;

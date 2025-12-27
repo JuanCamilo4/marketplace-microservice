@@ -2,6 +2,7 @@ package com.proyectojava.marketplace.app.productos.infraestructure.database.enti
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -24,9 +25,11 @@ public class CategoryEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_id", nullable = true)
+    @ToString.Exclude
     private CategoryEntity parent;
 
     @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
     private List<CategoryEntity> subCategories = new ArrayList<>();
 
     @Column(nullable = false)
@@ -41,6 +44,7 @@ public class CategoryEntity {
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
+        this.auditDate = LocalDateTime.now();
     }
 
     @PreUpdate

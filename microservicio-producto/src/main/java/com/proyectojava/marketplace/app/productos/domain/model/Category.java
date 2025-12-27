@@ -3,6 +3,8 @@ package com.proyectojava.marketplace.app.productos.domain.model;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 public class Category {
@@ -15,5 +17,6 @@ public class Category {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String createdBy;
+    private List<Category> subCategories = new ArrayList<>();
 
 }
